@@ -1,17 +1,22 @@
 import type { NextConfig } from "next";
 
-// GitHub Pages(プロジェクトサイト)は https://<user>.github.io/<repo>/ 配下で
-// 配信されるため、Actions でのビルド時のみ basePath を付与する。
-// ローカルの `npm run build` 検証時は付与しない(GITHUB_PAGES=true を渡さない)。
-const isGithubPages = process.env.GITHUB_PAGES === "true";
+// GitHub Pages ではリポジトリ名がURLのサブパスになる (https://<user>.github.io/intern-journal/)
+// ローカル開発時は basePath なしで動かしたいので、CI(GitHub Actions)上でのみ付与する
 const repoName = "intern-journal";
+const isGithubActions = process.env.GITHUB_ACTIONS === "true";
+const basePath = isGithubActions ? `/${repoName}` : "";
 
 const nextConfig: NextConfig = {
   output: "export",
+  basePath,
+  assetPrefix: basePath,
   trailingSlash: true,
-  images: { unoptimized: true },
-  basePath: isGithubPages ? `/${repoName}` : "",
-  assetPrefix: isGithubPages ? `/${repoName}/` : "",
+  images: {
+    unoptimized: true,
+  },
+  env: {
+    NEXT_PUBLIC_BASE_PATH: basePath,
+  },
 };
 
 export default nextConfig;

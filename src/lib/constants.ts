@@ -1,50 +1,50 @@
-import type { EventFormat } from "@/types/database";
+import type { EventFormat, EventMode } from "./types";
 
-export const FORMAT_OPTIONS: { value: EventFormat; label: string }[] = [
-  { value: "online", label: "オンライン" },
-  { value: "offline", label: "対面" },
-];
+export const STORAGE_KEYS = {
+  records: "intern-journal:records",
+  settings: "intern-journal:settings",
+} as const;
 
-export const FORMAT_LABEL: Record<EventFormat, string> = {
-  online: "オンライン",
-  offline: "対面",
+export const EVENT_FORMAT_LABELS: Record<EventFormat, string> = {
+  internship: "インターンシップ",
+  briefing: "企業説明会",
+  seminar: "座談会・OB訪問",
+  other: "その他",
 };
 
-/** 業界の入力候補(datalist)。自由入力も可能 */
-export const INDUSTRY_SUGGESTIONS = [
-  "IT・Web",
+export const EVENT_MODE_LABELS: Record<EventMode, string> = {
+  online: "オンライン",
+  onsite: "対面",
+  hybrid: "ハイブリッド",
+};
+
+export const INDUSTRY_OPTIONS = [
+  "IT・通信",
   "メーカー",
   "商社",
   "金融",
   "コンサルティング",
   "広告・マスコミ",
   "小売・流通",
-  "人材",
-  "インフラ",
-  "官公庁・公社",
+  "サービス",
+  "医療・福祉",
+  "官公庁・公社・団体",
   "その他",
-];
+] as const;
 
 export const RATING_FIELDS = [
-  { key: "aspirationLevel", label: "志望度" },
-  { key: "cultureLevel", label: "社風" },
-  { key: "jobInterestLevel", label: "業務内容" },
-  { key: "growthEnvLevel", label: "成長環境" },
+  { key: "interest", label: "志望度" },
+  { key: "culture", label: "社風" },
+  { key: "jobContent", label: "業務内容" },
+  { key: "growth", label: "成長環境" },
 ] as const;
 
-/** 詳細画面の表示用(DBのカラム名 = snake_case) */
-export const RATING_DISPLAY_FIELDS = [
-  { key: "aspiration_level", label: "志望度" },
-  { key: "culture_level", label: "社風" },
-  { key: "job_interest_level", label: "業務内容" },
-  { key: "growth_env_level", label: "成長環境" },
-] as const;
-
-export type SortKey = "event_date_desc" | "event_date_asc" | "aspiration_desc" | "aspiration_asc";
-
-export const SORT_OPTIONS: { value: SortKey; label: string }[] = [
-  { value: "event_date_desc", label: "開催日が新しい順" },
-  { value: "event_date_asc", label: "開催日が古い順" },
-  { value: "aspiration_desc", label: "志望度が高い順" },
-  { value: "aspiration_asc", label: "志望度が低い順" },
+export const SORT_OPTIONS: { value: string; label: string }[] = [
+  { value: "eventDate_desc", label: "開催日が新しい順" },
+  { value: "eventDate_asc", label: "開催日が古い順" },
+  { value: "createdAt_desc", label: "追加日が新しい順" },
+  { value: "createdAt_asc", label: "追加日が古い順" },
+  { value: "interest_desc", label: "志望度が高い順" },
+  { value: "interest_asc", label: "志望度が低い順" },
+  { value: "companyName_asc", label: "企業名順" },
 ];

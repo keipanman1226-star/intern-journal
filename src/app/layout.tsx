@@ -1,30 +1,33 @@
 import type { Metadata } from "next";
-import { Noto_Sans_JP } from "next/font/google";
-import { AuthProvider } from "@/lib/auth/auth-provider";
+import { Geist, Geist_Mono } from "next/font/google";
+import { AppShell } from "@/components/layout/AppShell";
 import "./globals.css";
 
-const notoSansJP = Noto_Sans_JP({
-  variable: "--font-noto-sans-jp",
+const geistSans = Geist({
+  variable: "--font-geist-sans",
   subsets: ["latin"],
-  weight: ["400", "500", "700"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
   title: "Intern Journal",
-  description: "インターン・説明会の記録をためて、あとから振り返るサービス",
+  description: "インターンシップ・企業説明会の記録を残して振り返るジャーナル",
 };
 
-// テーマの初期化を最速で行い、ダーク/ライト切替時のちらつき(FOUC)を防ぐ
-const themeInitScript = `
+const NO_FLASH_THEME_SCRIPT = `
 (function () {
   try {
-    var stored = localStorage.getItem("theme");
-    var theme = stored || "system";
+    var raw = window.localStorage.getItem("intern-journal:settings");
+    var theme = raw ? JSON.parse(raw).theme : "system";
     var isDark =
       theme === "dark" ||
-      (theme === "system" &&
+      (theme !== "light" &&
         window.matchMedia("(prefers-color-scheme: dark)").matches);
-    document.documentElement.classList.toggle("dark", isDark);
+    if (isDark) document.documentElement.classList.add("dark");
   } catch (e) {}
 })();
 `;
@@ -35,12 +38,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ja" className={`${notoSansJP.variable} h-full antialiased`}>
+    <html
+      lang="ja"
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      suppressHydrationWarning
+    >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: NO_FLASH_THEME_SCRIPT }} />
       </head>
-      <body className="min-h-full flex flex-col bg-background text-text-primary">
-        <AuthProvider>{children}</AuthProvider>
+      <body className="min-h-full flex flex-col bg-background text-foreground">
+        <AppShell>{children}</AppShell>
       </body>
     </html>
   );

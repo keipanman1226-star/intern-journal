@@ -9,6 +9,7 @@ const NAV_ITEMS = [
   { href: "/", label: "ダッシュボード" },
   { href: "/records", label: "記録一覧" },
   { href: "/records/new", label: "新規作成" },
+  { href: "/analysis", label: "分析" },
 ];
 
 function isActive(pathname: string, href: string) {

@@ -33,7 +33,7 @@ export function StarRating({
   const sizeClass = size === "sm" ? "h-4 w-4" : "h-5 w-5";
 
   return (
-    <div className="flex items-center gap-1">
+    <div className={cn("flex items-center", readOnly ? "gap-1" : "-mx-2")}>
       {([1, 2, 3, 4, 5] as Rating[]).map((star) => (
         <button
           key={star}
@@ -41,14 +41,15 @@ export function StarRating({
           disabled={readOnly}
           onClick={() => onChange?.(star)}
           className={cn(
-            sizeClass,
-            "text-accent transition-transform",
-            !readOnly && "cursor-pointer hover:scale-110",
+            "flex items-center justify-center text-accent transition-transform",
+            !readOnly && "cursor-pointer p-2 hover:scale-110 active:scale-95",
             readOnly && "cursor-default"
           )}
           aria-label={`${star}点`}
         >
-          <StarIcon filled={star <= value} />
+          <span className={sizeClass}>
+            <StarIcon filled={star <= value} />
+          </span>
         </button>
       ))}
     </div>
